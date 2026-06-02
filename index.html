@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PassCraft AI — Smart Password Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="bg-layer bg-noise"></div>
+  <div class="bg-layer bg-scanlines"></div>
+  <div class="bg-layer bg-radial"></div>
+  <div class="holo-stripe s1"></div>
+  <div class="holo-stripe s2"></div>
+
+  <div class="toast" id="toast">
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span id="toastText">Copied!</span>
+  </div>
+
+  <main class="main">
+
+    <header class="hero">
+      <div class="hero-eyebrow">
+        <span class="pulse-dot"></span>
+        <span>AI Password Intelligence</span>
+        <span class="pulse-dot"></span>
+      </div>
+      <h1 class="hero-title">
+        <span class="t1">PassCraft</span><span class="t2">AI</span>
+      </h1>
+      <p class="hero-sub">Type your word. Get 20 meaningful, human-readable passwords — instantly.</p>
+    </header>
+
+    <section class="control-panel">
+      <div class="input-zone">
+        <div class="field-meta">
+          <span class="field-tag">YOUR WORD</span>
+          <span class="field-hint">name, brand, phrase…</span>
+        </div>
+        <div class="input-row">
+          <div class="input-wrap">
+            <span class="input-glyph">◈</span>
+            <input
+              type="text"
+              id="wordInput"
+              class="main-input"
+              placeholder="e.g. saai, dragon, sunrise…"
+              maxlength="24"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <button class="gen-btn" id="generateBtn">
+            <span>Generate</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H12L11 22L19.5 10.5H12L13 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="options-row">
+        <div class="opt-block">
+          <span class="opt-label">LENGTH</span>
+          <div class="slider-group">
+            <input type="range" id="lengthSlider" min="6" max="28" value="14" class="slider"/>
+            <span class="slider-val" id="lenVal">14</span>
+          </div>
+        </div>
+        <div class="opt-block">
+          <span class="opt-label">INCLUDE</span>
+          <div class="tog-group">
+            <button class="tog active" id="togSymbols">!@ Symbols</button>
+            <button class="tog active" id="togNumbers">01 Numbers</button>
+            <button class="tog active" id="togCaps">Aa Caps</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="loader-zone" id="loaderZone" style="display:none">
+      <div class="ai-loader">
+        <div class="loader-ring r1"></div>
+        <div class="loader-ring r2"></div>
+        <span class="loader-core">AI</span>
+      </div>
+      <p class="loader-label">Crafting your passwords…</p>
+    </div>
+
+    <section class="results-zone" id="resultsZone" style="display:none">
+      <div class="results-header">
+        <div class="res-meta">
+          <span class="res-count" id="resCount">20</span>
+          <span class="res-lbl">passwords generated</span>
+        </div>
+        <div class="res-actions">
+          <button class="act-btn" id="regenBtn">↺ Regenerate</button>
+          <button class="act-btn copy-all-btn" id="copyAllBtn">⧉ Copy All</button>
+          <button class="act-btn clear-btn" id="clearBtn">✕ Clear</button>
+        </div>
+      </div>
+      <div id="catContainer"></div>
+    </section>
+
+    <footer class="footer">
+      Passwords generated locally in your browser · Zero data transmitted · Zero stored
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
